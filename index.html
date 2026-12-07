@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="MISS SALAS — Sistema de criação de salas Free Fire pelo Discord.">
+<title>MISS SALAS — Crie. Jogue. Domine.</title>
+
+<style>
+:root{
+  --bg:#191a27;
+  --surface:#1e202d;
+  --surface2:#252735;
+  --red:#dedbd5;
+  --red2:#f0ede7;
+  --white:#e8e7e5;
+  --muted:#a5a5b1;
+  --line:rgba(255,255,255,.055);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1160px;margin:auto}
+#snow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:10;
+  opacity:.65;
+}
+header{
+  height:78px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  background:rgba(9,9,9,.92);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand img{width:39px;height:39px;object-fit:contain;border-radius:8px}
+.brand span{font-size:19px}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a{font-size:12px;color:#fff;transition:.2s}
+.menu a:hover{color:white}
+.menu .panel{
+  padding:13px 22px;
+  color:white;
+  background:var(--red);
+  border-radius:7px;
+  font-weight:800;
+}
+.menu .panel:hover,.btn-primary:hover{background:var(--red2)}
+.hero{
+  min-height:610px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 82% 45%,rgba(226,29,43,.2),transparent 38%),
+    linear-gradient(110deg,#090909,#170b0d);
+}
+.hero-content{max-width:720px;padding:105px 0;position:relative;z-index:2}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 15px;
+  border:1px solid rgba(255,57,69,.4);
+  background:rgba(226,29,43,.09);
+  border-radius:30px;
+  color:#ff737b;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:27px;
+}
+.tag:before{
+  content:"";
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#ff3945;
+  box-shadow:0 0 10px #ff3945;
+}
+h1{
+  font-size:clamp(44px,8vw,82px);
+  line-height:1.02;
+  letter-spacing:-2px;
+  font-weight:900;
+}
+h1 span{color:var(--red2)}
+.hero p{
+  color:#aaa;
+  max-width:550px;
+  font-size:15px;
+  line-height:1.9;
+  margin:25px 0 32px;
+}
+.buttons{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  padding:16px 23px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.7px;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--red);color:white}
+.btn-secondary{border:1px solid #555;color:white}
+.btn-secondary:hover{border-color:var(--red);background:#211012}
+.hero-mark{
+  position:absolute;
+  right:9%;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:clamp(240px,38vw,470px);
+  font-weight:900;
+  color:rgba(255,255,255,.025);
+  pointer-events:none;
+}
+section{padding:95px 0}
+.section-label{
+  color:#ff505b;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+.section-title{
+  font-size:clamp(28px,5vw,43px);
+  margin-bottom:17px;
+  letter-spacing:-1px;
+}
+.section-description{
+  color:var(--muted);
+  line-height:1.9;
+  max-width:650px;
+  font-size:14px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  margin-top:42px;
+}
+.feature{
+  padding:29px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#191919,#101010);
+  border-radius:12px;
+  transition:.25s;
+}
+.feature:hover{transform:translateY(-6px);border-color:rgba(255,57,69,.5)}
+.feature-icon{
+  width:47px;height:47px;
+  display:grid;place-items:center;
+  border-radius:10px;
+  background:rgba(226,29,43,.13);
+  color:#ff5963;
+  font-size:23px;
+  margin-bottom:23px;
+}
+.feature h3{font-size:17px;margin-bottom:12px}
+.feature p{font-size:13px;color:var(--muted);line-height:1.9}
+.product{background:#101010;border-block:1px solid var(--line)}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+.step{
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#151515;
+}
+.number{font-size:30px;color:var(--red2);font-weight:900;margin-bottom:20px}
+.step h3{font-size:16px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:13px;line-height:1.8}
+.panel-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:55px;
+}
+.panel-preview{
+  background:#151515;
+  border:1px solid #333;
+  border-radius:15px;
+  padding:25px;
+  box-shadow:0 20px 70px rgba(0,0,0,.3);
+}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.preview-top strong{font-size:14px}
+.online{color:#58d68d;font-size:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#202020;border:1px solid #303030;border-radius:9px;padding:18px}
+.stat span{font-size:11px;color:#aaa}
+.stat strong{display:block;font-size:23px;margin-top:9px}
+.preview-line{height:7px;background:#292929;border-radius:10px;margin-top:22px;overflow:hidden}
+.preview-line:after{content:"";display:block;width:68%;height:100%;background:var(--red);border-radius:10px}
+.security{background:#101010;border-block:1px solid var(--line)}
+.faq-list{margin-top:35px;max-width:800px}
+details{padding:21px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+details p{color:var(--muted);font-size:14px;line-height:1.8;padding-top:15px}
+.cta{text-align:center;background:radial-gradient(ellipse at center,rgba(226,29,43,.16),transparent 65%)}
+.cta h2{font-size:clamp(30px,6vw,48px);margin-bottom:18px}
+.cta p{color:var(--muted);max-width:570px;margin:0 auto 29px;line-height:1.9;font-size:14px}
+footer{padding:38px 0;border-top:1px solid var(--line);color:#888;font-size:12px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px}
+.footer-brand{font-size:20px;font-weight:900;color:white;letter-spacing:2px}
+footer h4{color:white;margin-bottom:15px}
+footer a{display:block;margin:11px 0;color:#999}
+footer a:hover{color:white}
+.copyright{border-top:1px solid var(--line);margin-top:30px;padding-top:22px}
+.reveal{opacity:0;transform:translateY(20px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+  .menu{gap:13px}
+  .menu a{font-size:10px}
+  .grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .panel-section{grid-template-columns:1fr;gap:35px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  header{height:auto;padding:15px 0}
+  .nav{flex-wrap:wrap;gap:14px}
+  .menu{width:100%;justify-content:space-between}
+  .menu a{font-size:9px}
+  .menu .panel{padding:10px 13px}
+  .hero{min-height:560px}
+  .hero-content{padding:85px 0}
+  h1{font-size:46px}
+  .steps{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+
+
+/* MISS SALAS - ANIMACOES PREMIUM */
+.reveal{
+  opacity:0;
+  transform:translateY(35px) scale(.98);
+  filter:blur(5px);
+  transition:
+    opacity .85s ease,
+    transform .85s cubic-bezier(.16,1,.3,1),
+    filter .85s ease;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+}
+.feature,.step{
+  transition:transform .4s ease,box-shadow .4s ease,border-color .4s ease;
+}
+.feature:hover,.step:hover{
+  transform:translateY(-7px);
+  box-shadow:0 12px 35px rgba(226,29,43,.16);
+}
+
+/* MISS SALAS - EFEITOS NEON */
+:root{
+  --glow: rgba(226,29,43,.55);
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 80% 45%,rgba(226,29,43,.30),transparent 42%),
+    radial-gradient(ellipse at 10% 90%,rgba(226,29,43,.12),transparent 40%),
+    linear-gradient(110deg,#050505,#160709);
+}
+h1 span{
+  text-shadow:0 0 12px rgba(255,57,69,.55),0 0 35px rgba(226,29,43,.35);
+}
+.section-label{
+  text-shadow:0 0 12px rgba(255,57,69,.55);
+}
+.btn-primary{
+  box-shadow:0 0 12px rgba(226,29,43,.35),0 0 30px rgba(226,29,43,.15);
+  transition:all .3s ease;
+}
+.btn-primary:hover{
+  box-shadow:0 0 18px rgba(255,57,69,.65),0 0 45px rgba(226,29,43,.3);
+}
+.feature,.step,.panel-preview{
+  position:relative;
+  overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.feature:before,.step:before,.panel-preview:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:70%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#ff3945,transparent);
+  transition:left .7s ease;
+}
+.feature:hover:before,.step:hover:before,.panel-preview:hover:before{
+  left:140%;
+}
+.feature:hover,.step:hover,.panel-preview:hover{
+  border-color:rgba(255,57,69,.65);
+  box-shadow:0 0 22px rgba(226,29,43,.13),inset 0 0 20px rgba(226,29,43,.035);
+  transform:translateY(-6px);
+}
+.panel-preview{
+  box-shadow:0 15px 60px rgba(0,0,0,.45),0 0 25px rgba(226,29,43,.08);
+}
+.stat{
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+.stat:hover{
+  border-color:rgba(255,57,69,.5);
+  box-shadow:0 0 15px rgba(226,29,43,.12);
+}
+.cta{
+  background:
+    radial-gradient(ellipse at center,rgba(226,29,43,.22),transparent 65%);
+}
+.cta h2{
+  text-shadow:0 0 22px rgba(226,29,43,.25);
+}
+header{
+  box-shadow:0 5px 30px rgba(0,0,0,.25);
+}
+.reveal{
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+}
+@media(prefers-reduced-motion:reduce){
+  .feature,.step,.panel-preview,.btn-primary{transition:none}
+}
+
+
+#particles{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:5;
+  opacity:.75;
+}
+header,.hero,.product,.security,footer,main>section{
+  position:relative;
+}
+header{z-index:20}
+.hero{z-index:2}
+#snow{z-index:10}
+
+
+/* MISS SALAS - ANIMACOES PREMIUM V2 */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 42px, 0) scale(.96);
+  filter: blur(8px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(.16, 1, .3, 1),
+    filter 1s ease;
+  will-change: opacity, transform, filter;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+.feature:hover,
+.step:hover,
+.panel-preview:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(255, 57, 69, .7);
+  box-shadow: 0 12px 38px rgba(226, 29, 43, .2),
+              0 0 18px rgba(226, 29, 43, .12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+
+/* MISS SALAS - BOTOES NEON PREMIUM */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  animation: missButtonGlow 2.8s ease-in-out infinite;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+  transform: skewX(-22deg);
+  animation: missButtonShine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn-primary:hover {
+  transform: translateY(-4px) scale(1.025);
+  box-shadow: 0 0 18px rgba(255,45,60,.7),
+              0 0 42px rgba(226,29,43,.35);
+}
+@keyframes missButtonGlow {
+  0%,100% { box-shadow: 0 0 10px rgba(226,29,43,.25); }
+  50% { box-shadow: 0 0 23px rgba(226,29,43,.6); }
+}
+@keyframes missButtonShine {
+  0%,65% { left: -120%; }
+  90%,100% { left: 160%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .btn-primary::after { animation: none; }
+}
+
+
+
+
+/* MISS SALAS - PAGINA DE PRECOS */
+.pricing{background:linear-gradient(180deg,#090909,#13090b);border-block:1px solid var(--line)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+.price-card,.infinite-card{position:relative;padding:30px 25px;background:linear-gradient(145deg,#191919,#0e0e0e);border:1px solid #333;border-radius:14px;text-align:center;transition:.35s}
+.price-card:hover,.infinite-card:hover{transform:translateY(-7px);border-color:var(--red);box-shadow:0 0 28px rgba(226,29,43,.17)}
+.price-card.popular{border-color:var(--red);box-shadow:0 0 25px rgba(226,29,43,.16)}
+.price-tag{display:inline-block;color:#ff737b;font-size:10px;letter-spacing:2px;margin-bottom:18px}
+.price-card h3,.infinite-card h3{font-size:19px;margin-bottom:15px}
+.price-value{font-size:37px;font-weight:900;text-shadow:0 0 20px rgba(226,29,43,.3)}
+.price-card p,.calculator p{color:var(--muted);font-size:13px;margin:12px 0 24px}
+.price-card .btn,.infinite-card .btn{width:100%;margin-top:12px}
+.popular-label{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);padding:7px 15px;border-radius:30px;font-size:9px;font-weight:900;white-space:nowrap}
+.calculator{max-width:650px;margin:65px auto 0;padding:35px 25px;text-align:center;border:1px solid rgba(255,57,69,.4);border-radius:15px;background:linear-gradient(145deg,#191919,#0c0c0c);box-shadow:0 0 35px rgba(226,29,43,.09)}
+.calculator h3{font-size:22px}
+.calculator-control{display:flex;justify-content:center;align-items:center;gap:12px;margin:25px 0}
+.calculator-control button{width:43px;height:43px;border:1px solid #633038;background:#210d10;color:white;border-radius:8px;font-size:25px;cursor:pointer}
+.calculator-control input{width:130px;padding:12px;background:#090909;border:1px solid #444;border-radius:8px;color:white;text-align:center;font-size:20px;font-weight:800}
+.calculator-total{display:flex;flex-direction:column;gap:8px;margin:20px 0 25px}
+.calculator-total span{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.calculator-total strong{font-size:38px;color:#ff5963}
+.calculator small{display:block;color:#888;margin-top:15px;font-size:11px}
+.infinite-plans{margin-top:85px}
+.infinite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
+.infinite-card{text-align:left}
+.infinite-card h3{color:#ff5963;letter-spacing:2px}
+.infinite-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #333;color:#aaa;font-size:13px}
+.infinite-row strong{color:white;font-size:16px}
+@media(max-width:800px){.price-grid,.infinite-grid{grid-template-columns:1fr}.price-card{max-width:480px;width:100%;margin:auto}.calculator{padding:28px 17px}}
+
+
+/* NOVA IDENTIDADE VISUAL - REFERENCIA */
+body{background:#191a27;color:#e8e7e5}
+header{background:rgba(25,26,39,.96);border-color:rgba(255,255,255,.06)}
+.hero{
+  background:linear-gradient(145deg,#191a27,#1c1e2c);
+  text-align:center;
+}
+.hero-content{max-width:760px;margin:auto}
+.hero p{color:#a5a5b1;margin-left:auto;margin-right:auto}
+.hero-mark{display:none}
+.tag{border-color:#393b49;background:#222432;color:#aaa}
+.tag:before{background:#aaa;box-shadow:none}
+h1 span{color:#e8e7e5;text-shadow:none}
+.section-label{color:#aaa;text-shadow:none}
+.btn-primary{background:#e3e0da;color:#20212a;box-shadow:none}
+.btn-primary:hover{background:#f2efe9;box-shadow:0 5px 20px #0004}
+.btn-secondary{background:#222432;border-color:#303241;color:#e8e7e5}
+.btn-secondary:hover{background:#292b39;border-color:#414354}
+.feature,.step,.panel-preview{
+  background:#20212d;border-color:#2c2e3c;box-shadow:none
+}
+.feature-icon{background:#303241;color:#e8e7e5}
+.product,.security{background:#191a27;border-color:rgba(255,255,255,.05)}
+.stat{background:#292b39;border-color:#343645}
+.number{color:#d8d6d1}
+.cta{background:transparent}
+.cta h2{ text-shadow:none}
+footer{background:#10121c;border-color:rgba(255,255,255,.06)}
+footer a{color:#a5a5b1}
+footer a:hover{color:#fff}
+\n
+/* NOVO TOPO - MODELO DE REFERENCIA */
+header{
+  height:150px;
+  background:#191a27;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  backdrop-filter:blur(15px);
+}
+.nav{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand img{
+  width:125px;
+  height:auto;
+  max-height:65px;
+  object-fit:contain;
+}
+.brand span{display:none}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:32px;
+}
+.invite-btn{
+  min-width:315px;
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px 35px;
+  border-radius:27px;
+  background:#dedbd5;
+  color:#191a27;
+  font-size:25px;
+  font-weight:700;
+  transition:.2s;
+}
+.invite-btn:hover{
+  background:#f0ede7;
+  transform:translateY(-2px);
+}
+.menu-toggle{
+  width:76px;
+  height:76px;
+  border:2px solid #292b3b;
+  border-radius:27px;
+  background:#1c1e2c;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+}
+.menu-toggle span{
+  display:block;
+  width:33px;
+  height:4px;
+  border-radius:5px;
+  background:#dedbd5;
+}
+.menu{
+  display:none;
+  position:absolute;
+  top:calc(100% + 18px);
+  right:0;
+  width:260px;
+  padding:12px;
+  background:#20212f;
+  border:1px solid #303242;
+  border-radius:16px;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  box-shadow:0 15px 40px #0006;
+}
+.menu.open{display:flex}
+.menu a{
+  padding:16px;
+  color:#e8e7e5;
+  font-size:14px;
+  border-radius:9px;
+}
+.menu a:hover{
+  background:#303241;
+  color:#fff;
+}
+@media(max-width:600px){
+  header{height:100px}
+  .brand img{width:95px}
+  .nav-actions{gap:12px}
+  .invite-btn{
+    min-width:0;
+    min-height:54px;
+    padding:12px 21px;
+    border-radius:17px;
+    font-size:15px;
+  }
+  .menu-toggle{
+    width:52px;
+    height:52px;
+    border-radius:17px;
+    gap:5px;
+  }
+  .menu-toggle span{width:24px;height:4px}
+  .menu{width:230px}
+}
+
+
+/* AJUSTE FINAL DOS BOTOES DO TOPO */
+.invite-btn{
+  min-width:270px;
+  min-height:68px;
+  padding:15px 25px;
+  font-size:22px;
+}
+.menu-toggle{
+  width:64px;
+  height:64px;
+  border-radius:21px;
+  gap:6px;
+}
+.menu-toggle span{
+  width:29px;
+  height:4px;
+}
+@media(max-width:600px){
+  .invite-btn{
+    min-height:46px;
+    padding:9px 14px;
+    font-size:13px;
+  }
+  .menu-toggle{
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    gap:4px;
+  }
+  .menu-toggle span{
+    width:23px;
+    height:3px;
+  }
+}
+
+
+/* AJUSTE FINAL DOS BOTOES DO TOPO */
+.invite-btn{
+  min-width:76px;
+  min-height:68px;
+  padding:15px 25px;
+  font-size:22px;
+}
+.menu-toggle{
+  width:64px;
+  height:64px;
+  border-radius:21px;
+  gap:6px;
+}
+.menu-toggle span{
+  width:29px;
+  height:4px;
+}
+@media(max-width:600px){
+  .invite-btn{
+    min-height:46px;
+    padding:9px 14px;
+    font-size:13px;
+  }
+  .menu-toggle{
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    gap:4px;
+  }
+  .menu-toggle span{
+    width:23px;
+    height:3px;
+  }
+}
+
+
+.hero .buttons{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+.hero .buttons .btn{
+  width:100%;
+  max-width:320px;
+  text-align:center;
+}
+
+
+/* LAYOUT DA REFERENCIA - MISS SALAS */
+#snow{display:none!important}
+
+.hero{
+  min-height:0;
+  display:block;
+  text-align:center;
+  background:#191a27;
+  border:0;
+  padding:45px 0 35px;
+}
+.hero-content{
+  max-width:760px;
+  margin:auto;
+  padding:0;
+}
+.hero .tag{
+  justify-content:center;
+  border:0;
+  background:transparent;
+  color:#a5a5b1;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:20px;
+}
+.hero .tag:before{display:none}
+.hero h1{
+  max-width:760px;
+  margin:0 auto;
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.12;
+  letter-spacing:-1.5px;
+  color:#e8e7e5;
+}
+.hero h1 span{color:#e8e7e5}
+.hero p{
+  max-width:680px;
+  margin:20px auto 28px;
+  color:#a5a5b1;
+  font-size:14px;
+  line-height:1.8;
+}
+.hero .buttons{
+  width:100%;
+  max-width:850px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.hero .buttons .btn{
+  width:100%;
+  max-width:none;
+  min-height:52px;
+  border-radius:12px;
+  font-size:13px;
+  letter-spacing:0;
+}
+.hero .btn-primary{
+  background:#dedbd5;
+  color:#191a27;
+}
+.hero .btn-secondary{
+  background:#222432;
+  border:1px solid #303241;
+  color:#e8e7e5;
+}
+.hero-mark{display:none}
+
+.reference-content{
+  padding:20px 0 85px;
+  background:#191a27;
+}
+.reference-stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:26px 12px;
+  max-width:620px;
+  margin:0 auto;
+  padding:15px 0 28px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.055);
+}
+.reference-stat{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+}
+.reference-stat strong{
+  color:#e8e7e5;
+  font-size:clamp(22px,4vw,29px);
+  font-weight:800;
+}
+.reference-stat span{
+  color:#a5a5b1;
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+.reference-modes{
+  max-width:620px;
+  margin:0 auto;
+  padding:34px 10px 48px;
+  display:flex;
+  justify-content:space-around;
+  gap:15px;
+  color:#a5a5b1;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.reference-cards{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  max-width:760px;
+  margin:0 auto;
+}
+.reference-card{
+  padding:25px;
+  background:#20212d;
+  border:1px solid #2c2e3c;
+  border-radius:16px;
+  min-height:185px;
+}
+.reference-icon{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  margin-bottom:20px;
+  border-radius:11px;
+  background:#303241;
+  color:#dedbd5;
+  font-size:21px;
+}
+.reference-card h3{
+  color:#e8e7e5;
+  font-size:17px;
+  margin-bottom:12px;
+}
+.reference-card p{
+  color:#a5a5b1;
+  font-size:13px;
+  line-height:1.75;
+}
+@media(max-width:600px){
+  .hero{padding:38px 0 30px}
+  .hero .tag{font-size:10px;margin-bottom:17px}
+  .hero h1{font-size:clamp(27px,7.2vw,34px);line-height:1.12}
+  .hero p{font-size:14px;margin:19px auto 28px}
+  .hero .buttons{max-width:100%}
+  .reference-content{padding:18px 0 65px}
+  .reference-stats{gap:25px 8px;padding:15px 0 27px}
+  .reference-stat strong{font-size:23px}
+  .reference-stat span{font-size:9px;letter-spacing:1.2px}
+  .reference-modes{padding:34px 0 48px;font-size:9px;letter-spacing:1.5px}
+  .reference-cards{gap:20px}
+  .reference-card{padding:24px;min-height:185px}
+}
+
+
+/* EFEITO NEON BRANCO */
+.btn,
+.invite-btn,
+.menu-toggle,
+.menu a,
+.reference-card{
+  transition:all .25s ease;
+}
+
+.btn:hover,
+.btn:active,
+.btn:focus-visible,
+.invite-btn:hover,
+.invite-btn:active,
+.invite-btn:focus-visible{
+  box-shadow:0 0 8px #fff,0 0 18px rgba(255,255,255,.75),0 0 35px rgba(255,255,255,.35);
+  border-color:#fff;
+}
+
+.reference-card:hover,
+.reference-card:active{
+  border-color:#fff;
+  box-shadow:0 0 8px rgba(255,255,255,.8),0 0 22px rgba(255,255,255,.35);
+  transform:translateY(-4px);
+}
+
+.menu a:hover,
+.menu a:active{
+  color:#fff;
+  text-shadow:0 0 8px #fff,0 0 18px rgba(255,255,255,.8);
+}
+
+.menu-toggle:hover,
+.menu-toggle:active{
+  border-color:#fff;
+  box-shadow:0 0 8px #fff,0 0 20px rgba(255,255,255,.45);
+}
+
+
+/* BOTÕES PRINCIPAIS MAIS LARGOS */
+.buttons{
+  width:100%;
+  max-width:650px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.buttons .btn{
+  flex:1;
+  min-width:0;
+  text-align:center;
+}
+@media(max-width:600px){
+  .buttons{
+    width:calc(100% + 24px);
+    margin-left:-12px;
+    gap:10px;
+  }
+  .buttons .btn{
+    padding-left:8px;
+    padding-right:8px;
+  }
+}
+
+</style>
+
+<style id="discord-float-style">
+.discord-float{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:#5865F2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+  box-shadow:0 4px 18px rgba(0,0,0,.4);
+  transition:all .25s ease;
+}
+.discord-float img{
+  width:35px;
+  height:35px;
+  object-fit:contain;
+}
+.discord-float:hover{
+  transform:translateY(-5px) scale(1.08);
+  box-shadow:0 0 10px #fff,0 0 24px rgba(255,255,255,.65);
+}
+@media(max-width:600px){
+  .discord-float{
+    width:54px;
+    height:54px;
+    right:16px;
+    bottom:16px;
+  }
+  .discord-float img{
+    width:30px;
+    height:30px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+
+
+<header>
+  <div class="container nav">
+    <a href="/" class="brand">
+      <img src="/logo.png" alt="MISS SALAS">
+      <span>MISS SALAS</span>
+    </a>
+
+    <div class="nav-actions">
+      <a href="https://discord.com/oauth2/authorize?client_id=1577701218732613833&permissions=8&scope=bot%20applications.commands" class="invite-btn">CONVIDAR BOT</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="menu" id="siteMenu">
+      <a href="/">INÍCIO</a>
+      <a href="/tutorial/">TUTORIAL</a>
+      <a href="/modos/">MODOS</a>
+      <a href="/precos/">PREÇOS</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="topo">
+    <div class="container">
+      <div class="hero-content">
+        <div class="tag">MISS SALAS • BOT DE SALAS</div>
+        <h1>Crie Salas de Free Fire Direto no Discord</h1>
+        <p>
+          Crie suas salas personalizadas instantaneamente.
+          Escolha o modo de jogo, configure sua partida e receba
+          as informações da sala diretamente pelo Discord.
+        </p>
+        <div class="buttons">
+          <a href="/tutorial/" class="btn btn-primary">Como Criar Salas →</a>
+          <a href="/precos/" class="btn btn-secondary">Ver Tabela de Preços</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reference-content">
+    <div class="container">
+      <div class="reference-stats">
+        <div class="reference-stat">
+          <strong>Instantâneo</strong>
+          <span>CRIAÇÃO RÁPIDA</span>
+        </div>
+        <div class="reference-stat">
+          <strong>14</strong>
+          <span>MODOS DE SALA</span>
+        </div>
+        <div class="reference-stat">
+          <strong>R$ 0,05</strong>
+          <span>PREÇO POR SALA</span>
+        </div>
+        <div class="reference-stat">
+          <strong>24/7</strong>
+          <span>AUTOMAÇÃO TOTAL</span>
+        </div>
+      </div>
+
+      <div class="reference-modes">
+        <span>⚔ CONTRA SQUAD</span>
+        <span>🏆 SALAS 4X4</span>
+      </div>
+
+      <div class="reference-cards">
+        <article class="reference-card">
+          <div class="reference-icon">◉</div>
+          <h3>Criação Instantânea</h3>
+          <p>
+            Chega de perder tempo criando salas manualmente.
+            O MISS SALAS automatiza a criação e entrega as
+            informações da partida diretamente no Discord.
+          </p>
+        </article>
+
+        <article class="reference-card">
+          <div class="reference-icon">▧</div>
+          <h3>Painel de Controle Personalizado</h3>
+          <p>
+            Configure senha, horário de início e opções da
+            partida pelo painel. Tenha as principais informações
+            da sua sala organizadas em um só lugar.
+          </p>
+        </article>
+
+        <article class="reference-card">
+          <div class="reference-icon">♜</div>
+          <h3>Créditos e Gerenciamento</h3>
+          <p>
+            Acompanhe seu saldo, consulte suas salas criadas
+            e compre novos créditos pelo sistema de pagamento
+            via Pix.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">MISS SALAS</div>
+        <p style="color:#999;line-height:1.8;margin-top:13px">Crie suas salas Free Fire com praticidade pelo Discord.</p>
+      </div>
+      <div>
+        <h4>Produto</h4>
+        <a href="#produto">Sistema</a>
+        <a href="#como">Como funciona</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="/termos">Termos de uso</a>
+        <a href="/privacidade">Privacidade</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 MISS SALAS. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+
+
+
+// MISS SALAS - ANIMACAO EM CASCATA
+document.querySelectorAll(".grid,.steps").forEach(group=>{
+  const cards=group.querySelectorAll(".feature.reveal,.step.reveal");
+  cards.forEach((card,index)=>{
+    card.style.transitionDelay=`${index*150}ms`;
+  });
+});
+
+const revealItems=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver((entries,obs)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12});
+  revealItems.forEach(item=>observer.observe(item));
+}else{
+  revealItems.forEach(item=>item.classList.add("visible"));
+}
+
+
+// Simulador de precos MISS SALAS
+(()=>{
+  const input=document.getElementById("roomQuantity");
+  const total=document.getElementById("roomTotal");
+  const minus=document.getElementById("minusRooms");
+  const plus=document.getElementById("plusRooms");
+  if(!input || !total)return;
+  const format=value=>value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+  function update(){
+    let quantity=Math.floor(Number(input.value)||1);
+    quantity=Math.max(1,Math.min(10000,quantity));
+    input.value=quantity;
+    total.textContent=format(quantity*.05);
+  }
+  input.addEventListener("input",update);
+  minus.addEventListener("click",()=>{input.value=Math.max(1,(Number(input.value)||1)-1);update()});
+  plus.addEventListener("click",()=>{input.value=Math.min(10000,(Number(input.value)||1)+1);update()});
+  update();
+})();
+
+
+// MENU HAMBURGUER MISS SALAS
+(()=>{
+  const toggle=document.getElementById("menuToggle");
+  const menu=document.getElementById("siteMenu");
+  if(!toggle || !menu)return;
+
+  function fechar(){
+    menu.classList.remove("open");
+    toggle.setAttribute("aria-expanded","false");
+    toggle.setAttribute("aria-label","Abrir menu");
+  }
+
+  toggle.addEventListener("click",()=>{
+    const aberto=menu.classList.toggle("open");
+    toggle.setAttribute("aria-expanded",String(aberto));
+    toggle.setAttribute("aria-label",aberto?"Fechar menu":"Abrir menu");
+  });
+
+  document.addEventListener("click",event=>{
+    if(!toggle.contains(event.target) && !menu.contains(event.target)){
+      fechar();
+    }
+  });
+
+  menu.querySelectorAll("a").forEach(link=>{
+    link.addEventListener("click",fechar);
+  });
+})();
+
+</script>
+
+<a class="discord-float"
+   href="https://discord.gg/KfWVDDznRz"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Entrar no servidor Discord">
+  <img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord">
+</a>
+
+</body>
+</html>

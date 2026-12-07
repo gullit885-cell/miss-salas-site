@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191a27">
+  <title>Perguntas Frequentes | MISS SALAS</title>
+  <meta name="description" content="Tire suas dúvidas sobre o MISS SALAS, criação de salas, modos, créditos e pagamentos.">
+
+  <style>
+    :root {
+      --bg: #191a27;
+      --surface: #1e202d;
+      --surface2: #252735;
+      --beige: #dedbd5;
+      --white: #e8e7e5;
+      --muted: #a5a5b1;
+      --line: rgba(255,255,255,.07);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(900px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: rgba(25,26,39,.96);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 85px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .invite-btn {
+      background: var(--beige);
+      color: #191a27;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-weight: 900;
+      font-size: 12px;
+      transition: .25s;
+    }
+
+    .menu-toggle {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 21px;
+      height: 3px;
+      border-radius: 5px;
+      background: var(--white);
+    }
+
+    .menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 72px;
+      width: 210px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu.open {
+      display: flex;
+    }
+
+    .menu a {
+      padding: 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--muted);
+      transition: .25s;
+    }
+
+    .menu a:hover {
+      background: var(--surface2);
+      color: var(--white);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 0 45px;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(222,219,213,.25);
+      background: rgba(222,219,213,.06);
+      color: var(--beige);
+      padding: 9px 15px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 23px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+
+    h1 span {
+      color: var(--beige);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: auto;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .faq-section {
+      padding-bottom: 65px;
+    }
+
+    .category-title {
+      color: var(--beige);
+      font-size: 17px;
+      margin: 32px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .faq-item {
+      background: linear-gradient(145deg, var(--surface2), var(--surface));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 11px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .faq-item:hover,
+    .faq-item[open] {
+      border-color: rgba(255,255,255,.55);
+      box-shadow: 0 0 8px rgba(255,255,255,.12);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--beige);
+      font-size: 23px;
+      font-weight: normal;
+      transition: .2s;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .answer {
+      padding: 0 20px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .answer strong {
+      color: var(--white);
+    }
+
+    .answer a {
+      color: var(--beige);
+      text-decoration: underline;
+    }
+
+    .contact {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      text-align: center;
+      padding: 28px 20px;
+      margin-bottom: 65px;
+    }
+
+    .contact h2 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: var(--beige);
+      color: #191a27;
+      padding: 13px 22px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 900;
+      transition: .25s;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .invite-btn:hover,
+    .contact-btn:hover,
+    .menu-toggle:hover {
+      box-shadow: 0 0 8px #fff, 0 0 20px rgba(255,255,255,.4);
+      border-color: #fff;
+    }
+
+    @media(max-width: 600px) {
+      .nav {
+        min-height: 72px;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .invite-btn {
+        padding: 11px 13px;
+        font-size: 11px;
+      }
+
+      .hero {
+        padding: 58px 0 35px;
+      }
+
+      .faq-item summary {
+        padding: 17px;
+        font-size: 13px;
+      }
+
+      .answer {
+        padding: 0 17px 17px;
+      }
+    }
+  </style>
+
+<style id="discord-float-style">
+.discord-float{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:#5865F2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:99999;
+  box-shadow:0 4px 18px rgba(0,0,0,.4);
+  transition:all .25s ease;
+}
+.discord-float img{
+  width:35px;
+  height:35px;
+  object-fit:contain;
+}
+.discord-float:hover{
+  transform:translateY(-5px) scale(1.08);
+  box-shadow:0 0 10px #fff,0 0 24px rgba(255,255,255,.65);
+}
+@media(max-width:600px){
+  .discord-float{
+    width:54px;
+    height:54px;
+    right:16px;
+    bottom:16px;
+  }
+  .discord-float img{
+    width:30px;
+    height:30px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="/logo.png" alt="MISS SALAS">
+        <span>MISS SALAS</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/auth/invite" class="invite-btn">CONVIDAR BOT</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav class="menu" id="siteMenu">
+        <a href="/">INÍCIO</a>
+        <a href="/tutorial/">TUTORIAL</a>
+        <a href="/modos/">MODOS</a>
+        <a href="/precos/">PREÇOS</a>
+        <a href="/faq/">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="tag">MISS SALAS • CENTRAL DE AJUDA</span>
+        <h1>Perguntas <span>frequentes</span></h1>
+        <p>
+          Encontre respostas para as principais dúvidas sobre o MISS SALAS,
+          criação de salas, modos de jogo, créditos e pagamentos.
+        </p>
+      </div>
+    </section>
+
+    <section class="container faq-section">
+
+      <h2 class="category-title">🤖 Sobre o bot</h2>
+
+      <details class="faq-item">
+        <summary>O que é o MISS SALAS?</summary>
+        <div class="answer">
+          O MISS SALAS é um bot para Discord que permite criar salas
+          Contra Squad 4x4 de Free Fire e gerenciar seus créditos.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Como faço para adicionar o bot ao meu servidor?</summary>
+        <div class="answer">
+          Clique no botão <strong>CONVIDAR BOT</strong> no site e siga
+          as instruções de autorização do Discord.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Preciso deixar o bot no servidor?</summary>
+        <div class="answer">
+          Sim. O bot precisa estar no servidor Discord em que você deseja
+          utilizar os comandos de criação de salas.
+        </div>
+      </details>
+
+      <h2 class="category-title">🎮 Criação de salas</h2>
+
+      <details class="faq-item">
+        <summary>Como criar uma sala?</summary>
+        <div class="answer">
+          Utilize o comando <strong>/sala</strong> no servidor em que o bot
+          está instalado e selecione o modo desejado.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Quais modos estão disponíveis?</summary>
+        <div class="answer">
+          O MISS SALAS possui <strong>14 modos de Contra Squad 4x4</strong>.
+          Confira todos na página <a href="/modos/">MODOS</a>.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Como configuro minha sala?</summary>
+        <div class="answer">
+          Utilize o comando <strong>/painel</strong> para acessar as
+          configurações disponíveis para sua conta.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Posso acompanhar minhas salas?</summary>
+        <div class="answer">
+          Utilize os comandos disponíveis no bot para consultar e gerenciar
+          suas salas, conforme as funcionalidades liberadas para sua conta.
+        </div>
+      </details>
+
+      <h2 class="category-title">💳 Créditos e pagamentos</h2>
+
+      <details class="faq-item">
+        <summary>Como funcionam os créditos?</summary>
+        <div class="answer">
+          Os créditos são utilizados para criar salas. Cada criação consome
+          créditos conforme as regras do sistema.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Como comprar créditos?</summary>
+        <div class="answer">
+          Utilize o comando <strong>/comprar-salas</strong> e siga as
+          instruções apresentadas para escolher seu pacote e gerar o pagamento.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Quais formas de pagamento estão disponíveis?</summary>
+        <div class="answer">
+          O sistema disponibiliza pagamento via <strong>Pix</strong>.
+          Siga as instruções exibidas durante a compra para concluir o pagamento.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Como consultar meu saldo?</summary>
+        <div class="answer">
+          Utilize o comando <strong>/saldo-salas</strong> para consultar
+          seus créditos disponíveis.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>O que acontece quando meus créditos acabam?</summary>
+        <div class="answer">
+          Você precisará adquirir novos créditos para continuar criando salas.
+          Consulte os pacotes disponíveis na página <a href="/precos/">PREÇOS</a>.
+        </div>
+      </details>
+
+      <h2 class="category-title">⚙️ Comandos e configurações</h2>
+
+      <details class="faq-item">
+        <summary>Quais são os principais comandos?</summary>
+        <div class="answer">
+          <strong>/sala</strong> — criar uma sala.<br>
+          <strong>/painel</strong> — acessar configurações.<br>
+          <strong>/saldo-salas</strong> — consultar créditos.<br>
+          <strong>/comprar-salas</strong> — comprar créditos.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Onde encontro um tutorial?</summary>
+        <div class="answer">
+          Acesse a página <a href="/tutorial/">TUTORIAL</a> para conferir
+          as orientações de uso do MISS SALAS.
+        </div>
+      </details>
+
+      <div class="contact">
+        <h2>Ainda tem dúvidas?</h2>
+        <p>
+          Consulte o tutorial e as informações disponíveis no servidor
+          Discord do MISS SALAS.
+        </p>
+        <a href="/tutorial/" class="contact-btn">VER TUTORIAL</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 MISS SALAS — Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const siteMenu = document.getElementById("siteMenu");
+
+    menuToggle.addEventListener("click", () => {
+      const aberto = siteMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", aberto);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!siteMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+        siteMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+
+<a class="discord-float"
+   href="https://discord.gg/KfWVDDznRz"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Entrar no servidor Discord">
+  <img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord">
+</a>
+
+</body>
+</html>
